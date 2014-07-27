@@ -7,11 +7,11 @@
  git init`
 
 
-
+----
 ==connect heroku:==
 ;;;;;;TODO!
 
-
+----
 ==Travis==
 
 create a file /.travis.yml
@@ -38,13 +38,14 @@ create a file /.travis.yml
      master: depositarium
 
 
-Теперь Travis после успешного выполнения будет деплоить на heroku.
+Теперь Travis после успешного выполнения всех тестов будет автоматом  деплоить на heroku.
 В зависимости от ветки: 
+
 branch deb -> dev-depositarium.heroku.com
 branch master -> depositarium.heroku.com
 
 
-%_api_key_%
+Генерируем ключ. ''%_api_key_%''
 
   gem install travis 
 
@@ -62,5 +63,5 @@ test:
   database: travis_depo_test
   username: postgres
 
-
+----
 
