@@ -41,13 +41,10 @@ create a file /.travis.yml
 Теперь Travis после успешного выполнения всех тестов будет автоматом  деплоить на heroku.
 В зависимости от ветки: 
 
-branch deb -> dev-depositarium.heroku.com
-
+branch deb -> dev-depositarium.heroku.com <br />
 branch master -> depositarium.heroku.com
 
-
-
-
+<br />
 Генерируем ключ. ''%_api_key_%''
 
   gem install travis 
