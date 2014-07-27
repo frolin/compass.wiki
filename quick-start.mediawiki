@@ -42,6 +42,7 @@ create a file /.travis.yml
 В зависимости от ветки: 
 
 branch deb -> dev-depositarium.heroku.com
+
 branch master -> depositarium.heroku.com
 
 
@@ -56,9 +57,9 @@ branch master -> depositarium.heroku.com
 
 
 
-*config/database.yml.travis*
+config/database.yml.travis
 
-test:
+ test:
   adapter: postgresql
   database: travis_depo_test
   username: postgres
