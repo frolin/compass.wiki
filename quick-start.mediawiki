@@ -37,7 +37,7 @@ create a file /.travis.yml
      dev: dev-depositarium
      master: depositarium
 
-
+<br />
 Теперь Travis после успешного выполнения всех тестов будет автоматом  деплоить на heroku.
 В зависимости от ветки: 
 
