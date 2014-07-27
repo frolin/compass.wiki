@@ -3,7 +3,7 @@
  rvm use 2.1.1
  gem i rails 
  git init` 
- rails new pm -­d postgresql ­­--skip­bundle`
+ rails new appname -­d postgresql ­­--skip­bundle`
  git init
 
 
