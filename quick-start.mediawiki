@@ -46,6 +46,8 @@ branch deb -> dev-depositarium.heroku.com
 branch master -> depositarium.heroku.com
 
 
+
+
 Генерируем ключ. ''%_api_key_%''
 
   gem install travis 
