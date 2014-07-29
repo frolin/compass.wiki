@@ -7,6 +7,61 @@
  git init
 
 
+
+<br>
+===Install and config Postgresql===
+
+Install Postgre packages:
+
+    postgresql
+    postgresql-client
+    libpq-dev
+
+
+
+    gem 'pg'
+
+Configuration
+
+    Edit postgre configuration file:
+    sudo gedit /etc/postgresql/POSTGRE_VERSION/main/pg_hba.conf
+
+Change all configuration access to:
+
+    # Database administrative login by Unix domain socket
+    local   all             all                                     trust
+    # TYPE  DATABASE        USER            ADDRESS                 METHOD
+    # "local" is for Unix domain socket connections only
+    local   all             all                                     trust
+    # IPv4 local connections:
+    host    all             all             127.0.0.1/32            trust
+    # IPv6 local connections:
+    host    all             all             ::1/128                 trust
+
+Restart postgre server
+
+    sudo /etc/init.d/postgresql restart
+
+    Enjoy :)
+
+====config/database.yml Делаем локальный доступ -- без пароля====
+
+local: &local
+  adapter: postgresql
+  username: postgres
+  password:
+  host: localhost
+development:
+  <<: *local
+  database: %name_dev
+test:
+  <<: *local
+  database: %name_test
+production:
+  <<: *local
+  database: %name_production
+
+
 ----
 ==connect heroku:==
 ;;;;;;TODO!
