@@ -58,7 +58,7 @@ Enjoy :)
 
 ----
 ##connect heroku:
-https://devcenter.heroku.com/articles/quickstart
+https://devcenter.heroku.com/articles/getting-started-with-rails4
 
 ----
 ##Travis
