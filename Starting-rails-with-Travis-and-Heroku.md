@@ -64,53 +64,49 @@ TODO!
 ##Travis
 
 create a file /.travis.yml
+>
+    language: ruby
+     rvm:
+     - 2.1.0
+     cache: -apt -bundler
+     env: -DB=postgresql
+     script:
+     - RAILS_ENV=test bundle exec rake db:migrate --trace
+     - bundle exec rake
+     before_script:
+     - cp config/database.yml.travis config/database.yml
+     - psql -c 'create database travis_YOURapp_test;' -U postgres      
+     deploy:
+     provider: heroku
+     api_key:
+      secure: %_api_key_% 
+     app:
+      dev: dev.YourAppName   
+      master: YourAppName
 
- language: ruby
- rvm:
- - 2.1.0
- cache: -apt -bundler
- env: -DB=postgresql
- script:
- - RAILS_ENV=test bundle exec rake db:migrate --trace
- - bundle exec rake
- before_script:
- - cp config/database.yml.travis config/database.yml
- - psql -c 'create database travis_YOURapp_test;' -U postgres
 
-
- deploy:
-   provider: heroku
-   api_key:
-     secure: %_api_key_%
-   app:
-     dev: dev-depositarium
-     master: depositarium
-
-<br />
 Теперь Travis после успешного выполнения всех тестов будет автоматом  деплоить на heroku.
 В зависимости от ветки: 
 
-branch deb -> dev-depositarium.heroku.com <br />
-branch master -> depositarium.heroku.com
+branch dev -> dev.YourAppName.heroku.com   
+branch master -> YourAppName.heroku.com 
 
 <br />
 Генерируем ключ. ''%_api_key_%''
+>
+    gem install travis 
+>
+    generate_key:
+     travis encrypt $(heroku auth:token) --add deploy.api_key
+    or:
+     travis setup heroku
 
-  gem install travis 
 
-  generate_key:
-    travis encrypt $(heroku auth:token) --add deploy.api_key
-  or:
-    travis setup heroku
-
-
-
-config/database.yml.travis
-
- test:
-  adapter: postgresql
-  database: travis_depo_test
-  username: postgres
+    config/database.yml.travis
+>
+     test:
+     adapter: postgresql
+     database: travis_YourAppName_test
+     username: postgres
 
 ----
-
