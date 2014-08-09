@@ -85,13 +85,6 @@ create a file /.travis.yml
       master: YourAppName
 
 
-Теперь Travis после успешного выполнения всех тестов будет автоматом  деплоить на heroku.
-В зависимости от ветки: 
-
-branch dev -> dev.YourAppName.heroku.com   
-branch master -> YourAppName.heroku.com 
-
-<br />
 Генерируем ключ. ''%_api_key_%''
 >
     gem install travis 
@@ -108,5 +101,13 @@ branch master -> YourAppName.heroku.com
      adapter: postgresql
      database: travis_YourAppName_test
      username: postgres
+
+
+Теперь Travis после успешного выполнения всех тестов будет автоматом  деплоить на heroku.
+В зависимости от ветки: 
+
+branch dev -> dev.YourAppName.heroku.com   
+branch master -> YourAppName.heroku.com 
+
 
 ----
