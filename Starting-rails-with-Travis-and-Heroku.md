@@ -76,12 +76,31 @@ Enjoy :)
      gem 'database_cleaner'
      gem 'shoulda­matchers'
      gem 'webmock'
-   end
+    end
 
 
+>
+     bundle install
 
 
+Configure generators:
+>
+    config.generators do |g|
+     g.test_framework  :rspec, :view_specs => false, 
+                    :fixture => true, 
+                    :fixture_replacement => "factory_girl"
+      g.assets = false
+      g.helper = false
+      g.fixture_replacement :factory_girl, :dir => 'spec/factories'
+    end
 
+_________
+
+
+##Configure RSpec
+
+>
+    rails generate rspec:install
 
 
 ##connect heroku:
