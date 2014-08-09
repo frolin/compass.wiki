@@ -1,32 +1,26 @@
-==Quick install Rails project==
+##Quick install Rails project
 
- rvm use 2.1.1
- gem i rails 
- rails new appname -­d postgresql ­­--skip­bundle`
- git init
+>
+     rvm use 2.1.1  
+     gem i rails  
+     rails new appname -­d postgresql ­­--skip­bundle`  
+     git init  
 
 
 
-<br>
-===Install and config Postgresql===
+###Install and config Postgresql
 
 Install Postgre packages:
+>
+    apt get install postgresql postgresql-client libpq-dev
+  
 
-    postgresql
-    postgresql-client
-    libpq-dev
-
-
-
-    gem 'pg'
-
-Configuration
-
-    Edit postgre configuration file:
+Edit postgre configuration file:
+>  
     sudo gedit /etc/postgresql/POSTGRE_VERSION/main/pg_hba.conf
 
 Change all configuration access to:
-
+>
     # Database administrative login by Unix domain socket
     local   all             all                                     trust
     # TYPE  DATABASE        USER            ADDRESS                 METHOD
@@ -38,35 +32,36 @@ Change all configuration access to:
     host    all             all             ::1/128                 trust
 
 Restart postgre server
-
+>
     sudo /etc/init.d/postgresql restart
 
-    Enjoy :)
+Enjoy :)
 
-====config/database.yml Делаем локальный доступ -- без пароля====
+####config/database.yml Делаем локальный доступ -- без пароля
 
-local: &local
-  adapter: postgresql
-  username: postgres
-  password:
-  host: localhost
-development:
-  <<: *local
-  database: %name_dev
-test:
-  <<: *local
-  database: %name_test
-production:
-  <<: *local
-  database: %name_production
+>
+    local: &local
+     adapter: postgresql
+     username: postgres
+     password:
+     host: localhost
+    development:
+     <<: *local
+     database: %name_dev
+    test:
+     <<: *local
+     database: %name_test
+    production:
+     <<: *local
+     database: %name_production
 
-
-----
-==connect heroku:==
-;;;;;;TODO!
 
 ----
-==Travis==
+##connect heroku:
+TODO!
+
+----
+##Travis
 
 create a file /.travis.yml
 
