@@ -58,7 +58,7 @@ Enjoy :)
 
 ----
 ##connect heroku:
-TODO!
+https://devcenter.heroku.com/articles/quickstart
 
 ----
 ##Travis
