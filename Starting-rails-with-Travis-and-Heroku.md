@@ -12,7 +12,7 @@
 
 Install Postgre packages:
 >
-    apt get install postgresql postgresql-client libpq-dev
+   sudo apt-get install postgresql postgresql-client libpq-dev
   
 
 Edit postgre configuration file:
